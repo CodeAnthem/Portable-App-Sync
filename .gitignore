@@ -1,5 +1,12 @@
-/*/
-!/__PAS_System
-!/An example
-!/.github
-!/*
+# Ignore folders placed next to this checkout. The product lives in src/.
+/*
+!/src/
+!/examples/
+!/assets/
+!/.github/
+!/LICENSE
+!/README.md
+!/AGENTS.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/release.md

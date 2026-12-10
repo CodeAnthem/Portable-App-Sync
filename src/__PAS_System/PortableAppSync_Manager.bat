@@ -71,6 +71,8 @@
     call:getHeader "SYNC %remoteTargetFolder%"
     if not exist "%pathLocalTarget%" mkdir "%pathLocalTarget%"
     call:syncSingleFolder
+    set "RC=%ERRORLEVEL%"
+    if %RC% GEQ 8 exit /b %RC%
     call:syncWriteUpdater
     call:syncCreateShortcut "Remote" "%pathLocalTarget%" "%pathRemoteTarget%"
     call:syncExit
@@ -218,7 +220,7 @@
 :: #################################################################################################################################################################################
     :syncSingleFolder
        :: EXCLUDE FILTER
-       set "rcSettings=/NS /NC /NFL /NDL /NP /NJS /NJH /XF "*.url""
+       set "rcSettings=/NS /NC /NFL /NDL /NP /NJS /NJH /XF *.url"
        call:getExcludedFiles
       rem  echo rcSettings:
       rem  echo %rcSettings%
@@ -230,9 +232,15 @@
       rem  echo "pathRemoteTarget %pathRemoteTarget%"
       rem  echo "pathLocalTarget %pathLocalTarget%"
        robocopy "%pathRemoteTarget%" "%pathLocalTarget%" /mir %rcSettings%
+       set "RC=%ERRORLEVEL%"
+       if %RC% GEQ 8 goto:syncFailed
        color 0a
        echo. - Sync Done!
-    goto:eof
+    exit /b 0
+    :syncFailed
+       color 0c
+       echo. - Sync Failed. Robocopy exit %RC%
+    exit /b %RC%
 :: ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     :getExcludedFiles
        SetLocal EnableDelayedExpansion
@@ -242,7 +250,9 @@
        set "rcSettings=!rcSettings! /xf __DownloadToComputer.bat"
        
        :: ADD ENTRIES OF EXCLUDE FILE TO rcSettings
-       for /F "tokens=*" %%A in (excludedFiles.txt) do ( if exist "%pathRemoteTarget%\%%A" set "rcSettings=!rcSettings! /xf "%pathRemoteTarget%\%%A"" )
+       for /F "tokens=*" %%A in (excludedFiles.txt) do (
+          if exist "!pathRemoteTarget!\%%A" set rcSettings=!rcSettings! /XF "!pathRemoteTarget!\%%A"
+       )
        
        for /F "delims=" %%V in ("!rcSettings!") DO (    
          endlocal

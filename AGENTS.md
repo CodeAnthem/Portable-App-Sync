@@ -1,0 +1,43 @@
+# Agent notes
+
+Portable App Sync copies selected folders from an SMB share onto a Windows PC. It does not sync a folder that was never placed on the share.
+
+Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later releases use `vMAJOR.MINOR.PATCH`.
+
+## Read order
+
+1. README.md
+2. src/__PAS_System/PortableAppSync_Manager.bat
+3. CHANGELOG.md
+
+## Layout
+
+- `src/__PAS_System/` is the product. On a share it must sit next to each app folder, under the name `__PAS_System`.
+- `examples/An example/` is the sample app folder. On a share it is named `An example` and its download script calls `..\__PAS_System\PortableAppSync_Manager.bat`.
+- `assets/` holds pictures and the support graphic. Do not put those under `src/`.
+
+A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. A later package includes `LICENSE`.
+
+## Checks
+
+Run the manager from a copy of `src/__PAS_System` on a disposable share, with `HKCU\Software\PortableAppSync` Location pointed at a disposable directory. Restore that registry value afterward.
+
+Cover a file that copies, a name in `excludedFiles.txt` that contains a space, a local file that `/mir` deletes, and a Robocopy failure. A failure must print `Sync Failed` and return an exit code of 8 or higher.
+
+## Rules
+
+- `robocopy /mir` deletes local files that are not on the share.
+- Do not move tag `v1.00`.
+- New commits use the approved identity in the CodeAnthem repository standards.
+- Do not commit secrets, local account names, or home-directory paths.
+- Do not rewrite history.
+- Workflows in `.github/workflows/` are not dispatched from an ordinary documentation edit.
+
+## Approval
+
+Ask the maintainer before a push that was not authorized, a tag, a release, a visibility change, a funding or banner change, a license change, a workflow dispatch, or a credential change.
+
+## Current gaps
+
+- The mirror was tested on local directories, not on an SMB share.
+- The lines-of-code badge is produced by the workflow. The README does not link `loc.svg` until that file exists.

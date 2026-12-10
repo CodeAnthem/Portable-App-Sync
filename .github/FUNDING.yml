@@ -1,4 +1,1 @@
-# patreon: octocat
-# tidelift: npm/octo-package
-custom: ["paypal.com/donate/?hosted_button_id=NX3BCLM4FPFLS", "paypal.me/CodeAnthem"]
-github: codeanthem
+custom: ["https://www.paypal.com/donate/?hosted_button_id=NX3BCLM4FPFLS"]
