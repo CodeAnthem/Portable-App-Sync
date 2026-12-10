@@ -34,8 +34,8 @@ The sync uses `robocopy /mir`. Files on the PC that are not on the share are del
 - Tested: Windows `robocopy` against isolated directories. A normal copy, an excluded name containing spaces, deletion of a local extra, a failed copy, a failed system copy, and a bulk update with one failed folder were run for this tree.
 - Supported: Windows with `robocopy` and an SMB share.
 - Untested: running the batch file from an SMB share with administrator privileges. The script notes that this does not work.
-- Released tag: `v1.00`. That tag stays where it is. See [CHANGELOG.md](CHANGELOG.md).
-- The system-update counter is the `v*.version` file inside `__PAS_System`. It is not the release tag. This tree still has `v1.version` containing `1`, so a PC that already has that counter does not recopy the system scripts.
+- Released tag: `v1.00`. That tag stays where it is. The next package is `v1.0.1`. See [CHANGELOG.md](CHANGELOG.md).
+- The system-update counter is the `v*.version` file inside `__PAS_System`. It is not the release tag. This tree has `v2.version` containing `2`. A PC still on counter `1` recopies the system scripts. A later run with counter `2` on both sides does not.
 
 ## Documentation
 

@@ -15,7 +15,7 @@ Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later r
 - `src/__PAS_System/` is the product. On a share it must sit next to each app folder, under the name `__PAS_System`.
 - `examples/An example/` is the sample app folder. On a share it is named `An example` and its download script calls `..\__PAS_System\PortableAppSync_Manager.bat`.
 - `assets/branding/` holds this project's banner and the support graphic. `assets/diagrams/` holds the illustration and its Draw.io source. Do not put those under `src/`.
-- `__PAS_System/v*.version` is the system-update counter. It is not the release tag. Leave `v1.version` at `1` unless the maintainer wants installed PCs to recopy the system scripts.
+- `__PAS_System/v*.version` is the system-update counter. It is not the release tag. The current file is `v2.version` and its content is `2`. Do not bump it again unless installed PCs should recopy the system scripts.
 
 A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. A later package includes `LICENSE`.
 

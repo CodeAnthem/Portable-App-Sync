@@ -1,13 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1]
 
 - A failed folder update is no longer counted as updated.
 - A failed system copy is reported without retrying that file, and it is not described as updated.
 - A failed Robocopy no longer reports that the sync succeeded.
 - An excluded name that contains spaces is excluded.
-- Folders placed next to this checkout are ignored.
-- The scripts live in `src/`. A share package still uses `__PAS_System` next to each app folder.
+- The system counter is 2. An installation still on 1 recopies the system scripts.
 
 ## [1.00]
 
