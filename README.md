@@ -1,6 +1,6 @@
 ![Portable App Sync copies selected portable-app folders from a share onto a Windows PC](assets/branding/banner-github.webp)
 
-![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
+![lines of code](https://github.com/CodeAnthem/Portable-App-Sync/raw/images/loc.svg) ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
 
 Portable App Sync copies one portable-app folder at a time from an SMB share onto this PC.
 
@@ -12,6 +12,8 @@ Portable App Sync copies one portable-app folder at a time from an SMB share ont
 - The local root is stored in `HKCU\Software\PortableAppSync`.
 
 ## Install from a release archive
+
+Download [portable-app-sync-v1.0.1.zip](https://github.com/CodeAnthem/Portable-App-Sync/releases/download/v1.0.1/portable-app-sync-v1.0.1.zip).
 
 The archive contains `__PAS_System` and `An example` side by side, plus `LICENSE` and its own README. Copy those two folders to the share and keep the names. Then run `An example\__DownloadToComputer.bat`.
 
