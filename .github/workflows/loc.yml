@@ -35,6 +35,6 @@ jobs:
         with:
           directory: .
           badge: loc.svg
-          patterns: src/.+\.bat$
+          patterns: "src/**/*.bat"
           badge_label: lines of code
           badge_branch: images
