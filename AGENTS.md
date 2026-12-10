@@ -14,7 +14,8 @@ Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later r
 
 - `src/__PAS_System/` is the product. On a share it must sit next to each app folder, under the name `__PAS_System`.
 - `examples/An example/` is the sample app folder. On a share it is named `An example` and its download script calls `..\__PAS_System\PortableAppSync_Manager.bat`.
-- `assets/` holds pictures and the support graphic. Do not put those under `src/`.
+- `assets/branding/` holds this project's banner and the support graphic. `assets/diagrams/` holds the illustration and its Draw.io source. Do not put those under `src/`.
+- `__PAS_System/v*.version` is the system-update counter. It is not the release tag. Leave `v1.version` at `1` unless the maintainer wants installed PCs to recopy the system scripts.
 
 A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. A later package includes `LICENSE`.
 
@@ -22,7 +23,7 @@ A packaged zip keeps `__PAS_System` and `An example` as siblings so those relati
 
 Run the manager from a copy of `src/__PAS_System` on a disposable share, with `HKCU\Software\PortableAppSync` Location pointed at a disposable directory. Restore that registry value afterward.
 
-Cover a file that copies, a name in `excludedFiles.txt` that contains a space, a local file that `/mir` deletes, and a Robocopy failure. A failure must print `Sync Failed` and return an exit code of 8 or higher.
+Cover a file that copies, a name in `excludedFiles.txt` that contains a space, a local file that `/mir` deletes, and a Robocopy failure. A failure must print `Sync Failed` and return an exit code of 8 or higher. A bulk run with one failing folder updater must print `Failed` and return 1.
 
 ## Rules
 

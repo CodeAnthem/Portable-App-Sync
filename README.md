@@ -1,30 +1,41 @@
-# Portable App Sync
+![Portable App Sync copies selected portable-app folders from a share onto a Windows PC](assets/branding/banner-github.webp)
 
-Portable App Sync copies portable-app folders from an SMB share onto this PC, one folder at a time.
+![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
+
+Portable App Sync copies one portable-app folder at a time from an SMB share onto this PC.
 
 ## Features
 
 - Each share folder can be downloaded on its own.
-- An updater at the local root runs the updaters already on this PC.
+- An updater at the local root runs the folder updaters already on this PC. A failed folder is not counted as updated.
 - The client copy omits `*.url`, `excludedFiles.txt`, `IncrementVersion.bat`, `__DownloadToComputer.bat`, and any name listed in `excludedFiles.txt` that exists on the share.
 - The local root is stored in `HKCU\Software\PortableAppSync`.
 
-## Quick start
+## Install from a release archive
+
+The archive contains `__PAS_System` and `An example` side by side, plus `LICENSE` and its own README. Copy those two folders to the share and keep the names. Then run `An example\__DownloadToComputer.bat`.
+
+The archive README describes that layout. It does not use the `src/` paths from this checkout.
+
+## Install from this checkout
+
+Copy `src/__PAS_System` to the share as `__PAS_System`. Copy `examples/An example` to the share as `An example`. The download script calls `..\__PAS_System\PortableAppSync_Manager.bat`, so the two folders have to stay siblings.
+
+## Run
 
 Requires Windows, `robocopy`, and a reachable SMB share.
 
 The sync uses `robocopy /mir`. Files on the PC that are not on the share are deleted.
 
-The share layout is two sibling folders, `__PAS_System` and `An example`. In this repository those folders are `src/__PAS_System` and `examples/An example`. Copy both onto the share under those sibling names, then run `An example\__DownloadToComputer.bat`.
-
-![Illustration of a share folder and the PC copy](assets/images/PAS_Illustration.png)
+![A share holds four collections. Each PC receives only the collections selected for it. Mirroring can remove local-only files in those collections.](assets/diagrams/PAS_Illustration.webp)
 
 ## Versions and platforms
 
-- Tested: Windows `robocopy` against isolated directories. A normal copy, an excluded name containing spaces, deletion of a local extra, and a failed copy were run for this tree.
+- Tested: Windows `robocopy` against isolated directories. A normal copy, an excluded name containing spaces, deletion of a local extra, a failed copy, a failed system copy, and a bulk update with one failed folder were run for this tree.
 - Supported: Windows with `robocopy` and an SMB share.
 - Untested: running the batch file from an SMB share with administrator privileges. The script notes that this does not work.
-- Released version: `v1.00`. That tag stays where it is. See [CHANGELOG.md](CHANGELOG.md).
+- Released tag: `v1.00`. That tag stays where it is. See [CHANGELOG.md](CHANGELOG.md).
+- The system-update counter is the `v*.version` file inside `__PAS_System`. It is not the release tag. This tree still has `v1.version` containing `1`, so a PC that already has that counter does not recopy the system scripts.
 
 ## Documentation
 
@@ -33,6 +44,7 @@ The share layout is two sibling folders, `__PAS_System` and `An example`. In thi
 | [AGENTS.md](AGENTS.md) | Rules for an agent editing this repository |
 | [CHANGELOG.md](CHANGELOG.md) | Published and unreleased behavior |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a change |
+| [packaging/README.md](packaging/README.md) | README placed in a release archive |
 
 ## Support
 

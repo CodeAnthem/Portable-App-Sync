@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A failed folder update is no longer counted as updated.
+- A failed system copy is reported without retrying that file, and it is not described as updated.
 - A failed Robocopy no longer reports that the sync succeeded.
 - An excluded name that contains spaces is excluded.
 - Folders placed next to this checkout are ignored.

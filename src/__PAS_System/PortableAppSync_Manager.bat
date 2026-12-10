@@ -50,6 +50,7 @@
     :: UPDATE SYSTEM
    rem  call:updatePASSystem
     if "%~3" == "forceUpdate" ( call:updatePASSystem ) else ( call:checkIfSystemUpdateRequired )
+    if errorlevel 8 exit /b %ERRORLEVEL%
 
     :: CALL ITSELF IF NOT RUNNING FROM LOCAL
     set "scriptFileName=%~nx0"
@@ -180,7 +181,13 @@
           if not exist "%pathLocalRoot%" mkdir "%pathLocalRoot%" || call:exception_unableToCreatePASdirectory "%pathLocalRoot%"
          rem  if not exist "%pathLocalRoot%" ( call:exception_unableToCreatePASdirectory "%pathLocalRoot%" )
        :: update system if system directory doesnt exist
-          if not exist "%pathLocalSystem%" ( call:updatePASSystem && goto:eof )
+          if not exist "%pathLocalSystem%" goto:installLocalSystem
+          goto:compareSystemVersion
+          :installLocalSystem
+          call:updatePASSystem
+          if errorlevel 8 exit /b %ERRORLEVEL%
+          goto:eof
+          :compareSystemVersion
        :: compare version and update system if mismatch
           :: get remote version
           for /f %%f in ('dir /b /on /a-d "%pathRemoteSystem%\v*.version"') do set "remoteVersionFile=%pathRemoteSystem%\%%~f"
@@ -193,16 +200,23 @@
           if "%localVersion%"=="%remoteVersion%" ( goto:eof )
        :: update system
        call:updatePASSystem
+       if errorlevel 8 exit /b %ERRORLEVEL%
     goto:eof
 :: ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     :updatePASSystem
        call:getHeader "System Updating"
-       robocopy "%pathRemoteSystem%" "%pathLocalSystem%" /PURGE /LEV:1 /NJH /NDL /NJS /NFL /NP /XF "_Setup_IncrementVersion.bat"
+       robocopy "%pathRemoteSystem%" "%pathLocalSystem%" /PURGE /LEV:1 /R:0 /W:0 /NJH /NDL /NJS /NFL /NP /XF "_Setup_IncrementVersion.bat"
+       set "RC=%ERRORLEVEL%"
+       if %RC% GEQ 8 goto:systemUpdateFailed
        call:getHeader "System Updated!"
        call:syncCreateShortcut "Remote" "%pathLocalSystem%" "%pathRemoteSystem%"
        call:syncCreateShortcut "Remote" "%pathLocalRoot%" "%pathRemoteRoot%"
        call:updateWriteAllUpdater
-    goto:eof
+    exit /b 0
+    :systemUpdateFailed
+       color 0c
+       echo. - System Update Failed. Robocopy exit %RC%
+    exit /b %RC%
 :: ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     :updateWriteAllUpdater
        set "_fileName=%pathLocalRoot%\PortableAppSync_UpdateAll.bat"
@@ -211,7 +225,7 @@
        echo>>"%_fileName%" mkdir "%pathLocalSystem%"
        echo>>"%_fileName%" copy ^>nul "%pathRemoteSystem%\PortableAppSync_UpdateAllWorkflow.bat" "%pathLocalSystem%\PortableAppSync_UpdateAllWorkflow.bat"
        echo>>"%_fileName%" call "%pathLocalSystem%\PortableAppSync_UpdateAllWorkflow.bat"
-       echo>>"%_fileName%" exit /b
+       echo>>"%_fileName%" exit /b %%ERRORLEVEL%%
     goto:eof
 :: #################################################################################################################################################################################
 
@@ -267,6 +281,7 @@
        echo>>"%pathLocalTarget%\Updater.bat"     copy ^>nul "%pathRemoteSystem%\%~nx0" "..\__PAS_System\%~nx0"
        echo>>"%pathLocalTarget%\Updater.bat"     call "..\__PAS_System\%~nx0" "%remoteTargetFolder%" "%pathRemoteRoot%" "forceUpdate"
        echo>>"%pathLocalTarget%\Updater.bat" ) else ( call "..\__PAS_System\%~nx0" "%remoteTargetFolder%" "%pathRemoteRoot%" )
+       echo>>"%pathLocalTarget%\Updater.bat" exit /b %%ERRORLEVEL%%
        echo. - Updater written successfully
     goto:eof
 :: ----------------------------------------------------------------------------------------------------------------------------------------------------------------

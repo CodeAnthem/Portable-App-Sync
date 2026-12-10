@@ -18,15 +18,16 @@
     SetLocal EnableDelayedExpansion
     set /a counter=0
     set /a counter2=0
+    set /a failed=0
     for %%i in ("%~dp0..") do set "pathLocalRoot=%%~fi"
     for /f "tokens=*" %%f in ('dir /b /on /ad "%pathLocalRoot%"') do call:checkFolder "%%~f"
 	 call:getHeader "Update All"
-    echo. "Updated #%counter2%/%counter%"
+    echo. Updated !counter2!. Failed !failed!.
     echo.
     echo. Closing in 2 seconds
     timeout /t 2 /nobreak >nul
+    if !failed! GTR 0 exit /b 1
     exit /b 0
-    exit
 :: #################################################################################################################################################################################
   
 
@@ -51,12 +52,16 @@
     :checkFolder
         if "%~1" == "__PAS_System" goto:eof
         set "scriptUpdater=%pathLocalRoot%\%~1\Updater.bat"
-        echo "scriptUpdater %scriptUpdater%"
-        set /a counter=!counter!+1
         if not exist "%scriptUpdater%" goto:eof
+        set /a counter=!counter!+1
 		  call:getHeader "Update All: %~1"
         call "%scriptUpdater%"
-        set /a counter2=!counter2!+1
+        if errorlevel 1 (
+           echo. - Update Failed: %~1
+           set /a failed=!failed!+1
+        ) else (
+           set /a counter2=!counter2!+1
+        )
         cls
     goto:eof
 :: #################################################################################################################################################################################
