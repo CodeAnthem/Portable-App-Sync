@@ -1,6 +1,6 @@
 ![Portable App Sync copies selected portable-app folders from a share onto a Windows PC](assets/branding/banner-github.webp)
 
-![lines of code](https://github.com/CodeAnthem/Portable-App-Sync/raw/images/loc.svg) ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
+![lines of code](/../images/loc.svg) ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
 
 Portable App Sync copies one portable-app folder at a time from an SMB share onto this PC.
 
@@ -36,7 +36,7 @@ The sync uses `robocopy /mir`. Files on the PC that are not on the share are del
 - Tested: Windows `robocopy` against isolated directories. A normal copy, an excluded name containing spaces, deletion of a local extra, a failed copy, a failed system copy, and a bulk update with one failed folder were run for this tree.
 - Supported: Windows with `robocopy` and an SMB share.
 - Untested: running the batch file from an SMB share with administrator privileges. The script notes that this does not work.
-- Released tag: `v1.00`. That tag stays where it is. The next package is `v1.0.1`. See [CHANGELOG.md](CHANGELOG.md).
+- Published tags: `v1.00` (historical, not SemVer) and `v1.0.1`. Do not move either tag. See [CHANGELOG.md](CHANGELOG.md).
 - The system-update counter is the `v*.version` file inside `__PAS_System`. It is not the release tag. This tree has `v2.version` containing `2`. A PC still on counter `1` recopies the system scripts. A later run with counter `2` on both sides does not.
 
 ## Documentation
@@ -47,6 +47,10 @@ The sync uses `robocopy /mir`. Files on the PC that are not on the share are del
 | [CHANGELOG.md](CHANGELOG.md) | Published and unreleased behavior |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a change |
 | [packaging/README.md](packaging/README.md) | README placed in a release archive |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). External pull requests are not accepted for official code. Use the issue forms for bugs and feature requests.
 
 ## Support
 

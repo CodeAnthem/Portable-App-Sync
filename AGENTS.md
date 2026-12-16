@@ -2,7 +2,7 @@
 
 Portable App Sync copies selected folders from an SMB share onto a Windows PC. It does not sync a folder that was never placed on the share.
 
-Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later releases use `vMAJOR.MINOR.PATCH`.
+Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later releases use `vMAJOR.MINOR.PATCH`. Published SemVer tag: `v1.0.1`.
 
 ## Read order
 
@@ -17,7 +17,7 @@ Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later r
 - `assets/branding/` holds this project's banner and the support graphic. `assets/diagrams/` holds the illustration and its Draw.io source. Do not put those under `src/`.
 - `__PAS_System/v*.version` is the system-update counter. It is not the release tag. The current file is `v2.version` and its content is `2`. Do not bump it again unless installed PCs should recopy the system scripts.
 
-A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. A later package includes `LICENSE`.
+A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. Packages from `v1.0.1` onward include `LICENSE`.
 
 ## Checks
 
@@ -28,7 +28,7 @@ Cover a file that copies, a name in `excludedFiles.txt` that contains a space, a
 ## Rules
 
 - `robocopy /mir` deletes local files that are not on the share.
-- Do not move tag `v1.00`.
+- Do not move tag `v1.00` or published SemVer tags such as `v1.0.1`.
 - New commits use the approved identity in the CodeAnthem repository standards.
 - Do not commit secrets, local account names, or home-directory paths.
 - Do not rewrite history.
@@ -41,4 +41,3 @@ Ask the maintainer before a push that was not authorized, a tag, a release, a vi
 ## Current gaps
 
 - The mirror was tested on local directories, not on an SMB share.
-- The lines-of-code badge is produced by the workflow. The README does not link `loc.svg` until that file exists.

@@ -2,9 +2,9 @@
 
 Official changes are made by the maintainer, @CodeAnthem.
 
-Bugs and suggestions may be opened as issues when issues are enabled. Do not include secrets, credentials, or private identifiers.
+Open a bug or a feature request with the issue forms. Do not include secrets, credentials, or private identifiers.
 
-Pull requests are not the path for official code unless the maintainer has said so for this repository. The license still governs what a reader may do with a copy.
+External pull requests are not accepted for official code. The license still governs what a reader may do with a copy.
 
 ## Checks
 
