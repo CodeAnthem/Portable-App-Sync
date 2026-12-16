@@ -14,4 +14,4 @@ The local root is stored in `HKCU\Software\PortableAppSync`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. In this archive the license text is the sibling file `LICENSE`.

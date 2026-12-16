@@ -21,7 +21,7 @@ The archive README describes that layout. It does not use the `src/` paths from 
 
 ## Install from this checkout
 
-Copy `src/__PAS_System` to the share as `__PAS_System`. Copy `examples/An example` to the share as `An example`. The download script calls `..\__PAS_System\PortableAppSync_Manager.bat`, so the two folders have to stay siblings.
+Copy `src/__PAS_System` to the share as `__PAS_System`. Copy `example` to the share as `An example`. The download script calls `..\__PAS_System\PortableAppSync_Manager.bat`, so the two folders have to stay siblings.
 
 ## Run
 

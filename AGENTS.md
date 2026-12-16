@@ -13,11 +13,33 @@ Status: `main`. Tag `v1.00` is the historical release and is not SemVer. Later r
 ## Layout
 
 - `src/__PAS_System/` is the product. On a share it must sit next to each app folder, under the name `__PAS_System`.
-- `examples/An example/` is the sample app folder. On a share it is named `An example` and its download script calls `..\__PAS_System\PortableAppSync_Manager.bat`.
-- `assets/branding/` holds this project's banner and the support graphic. `assets/diagrams/` holds the illustration and its Draw.io source. Do not put those under `src/`.
+- `example/` is the sample app folder source. Packaging places it in the archive as `An example`. On a share that folder is named `An example` and its download script calls `..\__PAS_System\PortableAppSync_Manager.bat`.
+- `assets/branding/` holds this project's banner and the support graphic. `assets/diagrams/` holds the illustration. Do not put those under `src/`.
+- `packaging/` holds the release archive builder and the README copied into a release zip.
 - `__PAS_System/v*.version` is the system-update counter. It is not the release tag. The current file is `v2.version` and its content is `2`. Do not bump it again unless installed PCs should recopy the system scripts.
 
 A packaged zip keeps `__PAS_System` and `An example` as siblings so those relative paths work. The `v1.00` zip does not include `LICENSE`. Do not replace that file. Packages from `v1.0.1` onward include `LICENSE`.
+
+## Release packaging
+
+Build a candidate archive locally with Python's standard library:
+
+```bash
+python3 packaging/build_release_zip.py --tag vX.Y.Z
+```
+
+The script writes a temporary archive, verifies the exact 12-member set (rejecting missing files, unexpected files, and symbolic links), compares every member to its source bytes, checks the system-counter bytes, then promotes the zip and `.sha256` only after those checks pass. Failed packaging removes the temporary files and does not leave an invalid final archive or a mismatched checksum. The release workflow runs the same script. Do not dispatch that workflow from an ordinary documentation edit.
+
+The release job sets `permissions.contents: write` for the whole job. GitHub grants job-level permissions to every step in that job; write is required for draft publication (`gh release create`), while earlier steps do not use it. Keep a single job so packaging does not need an artifact upload/download action.
+
+## Workflow pins
+
+| Workflow | Action | Pin | Notes |
+| --- | --- | --- | --- |
+| `loc.yml`, `release.yml` | `actions/checkout` | `11d5960a326750d5838078e36cf38b85af677262` (# v4.4.0) | Official GitHub action; full SHA |
+| `loc.yml` | `CodeAnthem/GHA-LoC-Badge` | `@v2` | Approved first-party major tag; peels to `f0269b7e4b64eaf2ab4aebde49362d2559bde2e8` (`v2.0.1`) |
+
+Local workflow validation uses actionlint. Record the binary version and SHA-256 of the verified archive in the supervisor evidence for that change.
 
 ## Checks
 

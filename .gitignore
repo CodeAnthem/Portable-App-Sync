@@ -1,7 +1,7 @@
 # Ignore folders placed next to this checkout. The product lives in src/.
 /*
 !/src/
-!/examples/
+!/example/
 !/assets/
 !/packaging/
 !/.github/
@@ -10,4 +10,3 @@
 !/AGENTS.md
 !/CHANGELOG.md
 !/CONTRIBUTING.md
-!/release.md

@@ -12,6 +12,9 @@ on:
         type: string
 permissions:
   contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   package:
     runs-on: ubuntu-24.04
@@ -22,6 +25,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          ref: ${{ inputs.commit }}
           persist-credentials: false
       - name: require the reviewed commit
         env:
@@ -33,6 +37,10 @@ jobs:
           head=$(git rev-parse HEAD)
           if [ "$REF" != "refs/heads/main" ] || [ "$head" != "$COMMIT" ] || [ "$SHA" != "$COMMIT" ]; then
             printf '%s\n' "This run is not the reviewed commit on main." >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+            printf '%s\n' "Commit must be a full 40-character lowercase hex SHA." >&2
             exit 1
           fi
       - name: refuse an existing version
@@ -74,43 +82,10 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          python3 - "$TAG" <<'PY'
-          import sys
-          import zipfile
-          from pathlib import Path
-
-          tag = sys.argv[1]
-          out = Path(f"portable-app-sync-{tag}.zip")
-
-          def add_tree(archive, source, prefix):
-              root = Path(source)
-              for path in sorted(root.rglob("*")):
-                  if path.is_file():
-                      archive.write(path, str(Path(prefix) / path.relative_to(root)))
-
-          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-              archive.write("LICENSE", "LICENSE")
-              archive.write("packaging/README.md", "README.md")
-              add_tree(archive, "src/__PAS_System", "__PAS_System")
-              add_tree(archive, "examples/An example", "An example")
-
-          names = zipfile.ZipFile(out).namelist()
-          required = [
-              "LICENSE",
-              "README.md",
-              "__PAS_System/PortableAppSync_Manager.bat",
-              "__PAS_System/PortableAppSync_UpdateAllWorkflow.bat",
-              "__PAS_System/v2.version",
-              "An example/__DownloadToComputer.bat",
-          ]
-          missing = [name for name in required if name not in names]
-          if missing:
-              raise SystemExit("package missing: " + ", ".join(missing))
-          if any(name.startswith("src/") or name.startswith("packaging/") for name in names):
-              raise SystemExit("package used the repository layout")
-          if zipfile.ZipFile(out).read("__PAS_System/v2.version") != b" 2\r\n":
-              raise SystemExit("system counter is not 2")
-          PY
+          python3 packaging/build_release_zip.py --tag "$TAG" --output-dir .
+          test -f "portable-app-sync-${TAG}.zip"
+          test -f "portable-app-sync-${TAG}.zip.sha256"
+          sha256sum -c "portable-app-sync-${TAG}.zip.sha256"
       - name: draft release
         env:
           TAG: ${{ inputs.tag }}
@@ -123,4 +98,5 @@ jobs:
             --target "$COMMIT" \
             --title "$TAG" \
             --notes-file CHANGELOG.md \
-            "portable-app-sync-${TAG}.zip"
+            "portable-app-sync-${TAG}.zip" \
+            "portable-app-sync-${TAG}.zip.sha256"
