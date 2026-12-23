@@ -11,6 +11,14 @@ Portable App Sync copies one portable-app folder at a time from an SMB share ont
 - The client copy omits `*.url`, `excludedFiles.txt`, `IncrementVersion.bat`, `__DownloadToComputer.bat`, and any name listed in `excludedFiles.txt` that exists on the share.
 - The local root is stored in `HKCU\Software\PortableAppSync`.
 
+## Before installing or running
+
+Requires Windows, `robocopy`, and a reachable SMB share.
+
+**Warning:** The sync uses `robocopy /mir`. Files on the PC that are not on the share are deleted.
+
+![A share holds four collections. Each PC receives only the collections selected for it. Mirroring can remove local-only files in those collections.](assets/diagrams/PAS_Illustration.webp)
+
 ## Install from a release archive
 
 Download [portable-app-sync-v1.0.1.zip](https://github.com/CodeAnthem/Portable-App-Sync/releases/download/v1.0.1/portable-app-sync-v1.0.1.zip).
@@ -22,14 +30,6 @@ The archive README describes that layout. It does not use the `src/` paths from 
 ## Install from this checkout
 
 Copy `src/__PAS_System` to the share as `__PAS_System`. Copy `example` to the share as `An example`. The download script calls `..\__PAS_System\PortableAppSync_Manager.bat`, so the two folders have to stay siblings.
-
-## Run
-
-Requires Windows, `robocopy`, and a reachable SMB share.
-
-The sync uses `robocopy /mir`. Files on the PC that are not on the share are deleted.
-
-![A share holds four collections. Each PC receives only the collections selected for it. Mirroring can remove local-only files in those collections.](assets/diagrams/PAS_Illustration.webp)
 
 ## Versions and platforms
 

@@ -37,7 +37,7 @@ The release job sets `permissions.contents: write` for the whole job. GitHub gra
 | Workflow | Action | Pin | Notes |
 | --- | --- | --- | --- |
 | `loc.yml`, `release.yml` | `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` (# v7.0.1) | Official GitHub action; full SHA |
-| `loc.yml` | `CodeAnthem/GHA-LoC-Badge` | `@v2` | Approved first-party major tag; peels to `f0269b7e4b64eaf2ab4aebde49362d2559bde2e8` (`v2.0.1`) |
+| `loc.yml` | `CodeAnthem/GHA-LoC-Badge` | `@v2` | Approved first-party major tag; reviewed `v2.0.2` at `d3cb8b04f50cbe45c6addea8b63b3174e2b26fb2` |
 
 Checkout v7.0.1 is the centrally reviewed preferred pin (reviewed 2026-12-17). The maintainer accepted its documented residual dependency findings: two runtime findings (`undici` high, `semver` moderate) and 35 findings in the full lockfile. This is not a clean vulnerability audit. Recheck centrally when the evidence becomes stale or the pin changes.
 

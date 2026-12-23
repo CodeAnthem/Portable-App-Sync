@@ -4,11 +4,11 @@ This archive is the product. `__PAS_System` and `An example` are already sibling
 
 ## Install
 
-Copy both folders to the share and keep those names. Then run `An example\__DownloadToComputer.bat`.
-
 Requires Windows, `robocopy`, and a reachable SMB share.
 
-The sync uses `robocopy /mir`. Files on the PC that are not on the share are deleted.
+**Warning:** The sync uses `robocopy /mir`. Files on the PC that are not on the share are deleted.
+
+Copy both folders to the share and keep those names. Then run `An example\__DownloadToComputer.bat`.
 
 The local root is stored in `HKCU\Software\PortableAppSync`.
 
